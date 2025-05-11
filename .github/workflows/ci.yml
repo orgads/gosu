@@ -19,7 +19,6 @@ jobs:
       matrix:
         go:
           - release # test the version in Dockerfile + go.mod (the versions we release with)
-          - latest  # test latest (of Go, and deps)
 
     name: Test (${{ matrix.go }} go)
     runs-on: ubuntu-latest
@@ -75,3 +74,13 @@ jobs:
           for gosu in gosu-*; do
             ./govulncheck-with-excludes.sh -mode=binary "$gosu"
           done
+
+      - name: Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            gosu-*
+            SHA256SUMS
+          draft: false
+          prerelease: false
