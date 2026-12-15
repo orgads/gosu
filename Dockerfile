@@ -1,4 +1,4 @@
-FROM golang:1.24.6-trixie
+FROM golang:1.27.5-trixie
 
 RUN set -eux; \
 	apt-get install --update -y --no-install-recommends \
@@ -9,7 +9,7 @@ RUN set -eux; \
 
 # https://github.com/tianon/fake-git
 # https://github.com/tianon/fake-git/commits/HEAD
-ENV FAKEGIT_COMMIT dc6774bbecc1f72de44d02bfd4385a4e6f45f807
+ENV FAKEGIT_COMMIT=aaa875961611764a86a21cf80c250929a7786179
 RUN set -eux; \
 	git init /opt/fake-git; \
 	git -C /opt/fake-git fetch --depth 1 https://github.com/tianon/fake-git.git "$FAKEGIT_COMMIT:"; \
@@ -22,7 +22,7 @@ RUN set -eux; \
 ENV BUILD_FLAGS="-v -trimpath -ldflags '-d -w' -buildvcs=true"
 
 # disable CGO for ALL THE THINGS (to help ensure no libc)
-ENV CGO_ENABLED 0
+ENV CGO_ENABLED=0
 
 RUN set -eux; \
 	{ \
